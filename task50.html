@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Storage Integration Demo</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .container{
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            width:450px;
+            text-align:center;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input[type="file"]{
+            margin:15px 0;
+        }
+
+        button{
+            padding:10px 20px;
+            background:#007bff;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        #output{
+            margin-top:20px;
+            padding:10px;
+            background:#f8f8f8;
+            border-radius:5px;
+            text-align:left;
+        }
+
+        img{
+            max-width:100%;
+            margin-top:10px;
+            border-radius:5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Cloud Storage Integration Demo</h2>
+
+    <input type="file" id="fileInput" accept="image/*">
+
+    <br>
+
+    <button onclick="uploadToCloud()">Upload File</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+function uploadToCloud() {
+    const fileInput = document.getElementById("fileInput");
+    const output = document.getElementById("output");
+
+    if (fileInput.files.length === 0) {
+        output.innerHTML = "<p style='color:red;'>Please select a file.</p>";
+        return;
+    }
+
+    const file = fileInput.files[0];
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        output.innerHTML = `
+            <h3>Upload Successful (Demo)</h3>
+            <p><strong>File Name:</strong> ${file.name}</p>
+            <p><strong>File Size:</strong> ${(file.size/1024).toFixed(2)} KB</p>
+            <p><strong>Status:</strong> Uploaded to Cloud Storage</p>
+            <img src="${e.target.result}" alt="Preview">
+        `;
+    };
+
+    reader.readAsDataURL(file);
+}
+</script>
+
+</body>
+</html>
